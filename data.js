@@ -71,6 +71,38 @@ const DEMO_DATA = {
           },
           proofQuote: null
         }
+      ],
+      reminders: [
+        {
+          id: "cream-am",
+          minutes: 9 * 60,
+          timeLabel: "09:00",
+          label: {
+            te: "ఉదయం వేళ అయింది: ముఖం కడుక్కుని Mometasone cream రాయండి, బయటకు వెళ్ళే ముందు Sunscreen SPF 50 రాసుకోండి.",
+            en: "Morning dose: wash your face, apply Mometasone cream, then Sunscreen SPF 50 before going out."
+          },
+          logLabel: {
+            te: "ఉదయం: Mometasone cream + Sunscreen SPF 50",
+            en: "Morning: Mometasone cream + Sunscreen SPF 50"
+          }
+        },
+        {
+          id: "cream-pm",
+          minutes: 21 * 60,
+          timeLabel: "21:00",
+          label: {
+            te: "రాత్రి వేళ అయింది: ముఖం కడుక్కుని Mometasone cream మళ్ళీ రాయండి. కళ్ళ చుట్టూ రాయకండి.",
+            en: "Night dose: wash your face and apply Mometasone cream again. Do not use around the eyes."
+          },
+          logLabel: {
+            te: "రాత్రి: Mometasone cream",
+            en: "Night: Mometasone cream"
+          }
+        }
+      ],
+      seededLog: [
+        { day: "yesterday", timeLabel: "09:00", label: { te: "ఉదయం: Mometasone cream + Sunscreen SPF 50", en: "Morning: Mometasone cream + Sunscreen SPF 50" }, status: "taken" },
+        { day: "yesterday", timeLabel: "21:00", label: { te: "రాత్రి: Mometasone cream", en: "Night: Mometasone cream" }, status: "taken" }
       ]
     },
 
@@ -157,6 +189,26 @@ const DEMO_DATA = {
           },
           proofQuote: null
         }
+      ],
+      reminders: [
+        {
+          id: "tablet-1",
+          minutes: 9 * 60,
+          timeLabel: "09:00",
+          label: { te: "మొదటి మాత్ర వేళ అయింది, అల్పాహారం తర్వాత.", en: "Time for your first tablet, after breakfast." },
+          logLabel: { te: "మొదటి మాత్ర (Metformin 500 mg)", en: "First tablet (Metformin 500 mg)" }
+        },
+        {
+          id: "tablet-2",
+          minutes: 10 * 60,
+          timeLabel: "10:00",
+          label: { te: "ఒక గంట అయింది. రెండో మాత్ర వేళ. డాక్టర్ చెప్పారు, గ్యాప్ ఉంటేనే అది సరిగా పనిచేస్తుంది.", en: "One hour has passed. Time for your second tablet. The doctor said to wait one hour so it works properly." },
+          logLabel: { te: "రెండో మాత్ర (Amlodipine 5 mg)", en: "Second tablet (Amlodipine 5 mg)" }
+        }
+      ],
+      seededLog: [
+        { day: "yesterday", timeLabel: "09:00", label: { te: "మొదటి మాత్ర (Metformin 500 mg)", en: "First tablet (Metformin 500 mg)" }, status: "taken" },
+        { day: "yesterday", timeLabel: "10:00", label: { te: "రెండో మాత్ర (Amlodipine 5 mg)", en: "Second tablet (Amlodipine 5 mg)" }, status: "taken" }
       ]
     }
   },
@@ -173,31 +225,7 @@ const DEMO_DATA = {
       te: "దయచేసి ఇప్పుడే మీ డాక్టర్‌కు ఫోన్ చేయండి, లేదా వెంటనే ఆసుపత్రికి వెళ్ళండి.",
       en: "Please call your doctor now, or go to the hospital immediately."
     }
-  },
-
-  // Reminders, Case 2 from the demo pack: 1 hour apart.
-  reminders: [
-    {
-      id: "tablet-1",
-      minutes: 9 * 60,
-      timeLabel: "09:00",
-      label: { te: "మొదటి మాత్ర వేళ అయింది, అల్పాహారం తర్వాత.", en: "Time for your first tablet, after breakfast." },
-      logLabel: { te: "మొదటి మాత్ర (Metformin 500 mg)", en: "First tablet (Metformin 500 mg)" }
-    },
-    {
-      id: "tablet-2",
-      minutes: 10 * 60,
-      timeLabel: "10:00",
-      label: { te: "ఒక గంట అయింది. రెండో మాత్ర వేళ. డాక్టర్ చెప్పారు, గ్యాప్ ఉంటేనే అది సరిగా పనిచేస్తుంది.", en: "One hour has passed. Time for your second tablet. The doctor said to wait one hour so it works properly." },
-      logLabel: { te: "రెండో మాత్ర (Amlodipine 5 mg)", en: "Second tablet (Amlodipine 5 mg)" }
-    }
-  ],
-
-  // Yesterday's log, seeded demo data so the day-by-day log is not empty.
-  seededLog: [
-    { day: "yesterday", timeLabel: "09:00", label: { te: "మొదటి మాత్ర (Metformin 500 mg)", en: "First tablet (Metformin 500 mg)" }, status: "taken" },
-    { day: "yesterday", timeLabel: "10:00", label: { te: "రెండో మాత్ర (Amlodipine 5 mg)", en: "Second tablet (Amlodipine 5 mg)" }, status: "taken" }
-  ]
+  }
 };
 
 // Make the data available to app.js in the browser and to node for tests.
