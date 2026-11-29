@@ -383,12 +383,14 @@ function renderSchedule() {
   renderLog();
 }
 
+function activeCaseData() {
+  return DEMO_DATA.cases[state.activeCase];
+}
 function dueReminders() {
-  return DEMO_DATA.reminders.filter(function (r) {
+  return activeCaseData().reminders.filter(function (r) {
     return state.demoMinutes >= r.minutes;
   });
 }
-
 function renderReminders() {
   const area = $("reminderArea");
   area.innerHTML = "";
@@ -399,7 +401,11 @@ function renderReminders() {
   }
   due.forEach(function (r) {
     const logged = state.log.some(function (entry) {
-      return entry.day === "today" && entry.reminderId === r.id;
+      return (
+        entry.day === "today" &&
+        (entry.caseId || "inpatient") === state.activeCase &&
+        entry.reminderId === r.id
+      );
     });
     const card = el("div", "reminder-card" + (logged ? " done" : ""));
     card.appendChild(el("p", "reminder-time", r.timeLabel + " - " + t("reminderDue")));
@@ -421,13 +427,17 @@ function renderReminders() {
     area.appendChild(card);
   });
 }
-
 function logDose(reminder, status) {
   const already = state.log.some(function (entry) {
-    return entry.day === "today" && entry.reminderId === reminder.id;
+    return (
+      entry.day === "today" &&
+      (entry.caseId || "inpatient") === state.activeCase &&
+      entry.reminderId === reminder.id
+    );
   });
   if (already) return;
   state.log.push({
+    caseId: state.activeCase,
     day: "today",
     reminderId: reminder.id,
     timeLabel: reminder.timeLabel,
@@ -437,11 +447,13 @@ function logDose(reminder, status) {
   saveLog();
   renderSchedule();
 }
-
 function renderLog() {
   const area = $("logArea");
   area.innerHTML = "";
-  const entries = DEMO_DATA.seededLog.concat(state.log);
+  const caseTodayLog = state.log.filter(function (entry) {
+    return (entry.caseId || "inpatient") === state.activeCase;
+  });
+  const entries = activeCaseData().seededLog.concat(caseTodayLog);
   if (entries.length === 0) {
     area.appendChild(el("p", "empty", t("logEmpty")));
     return;
@@ -457,10 +469,9 @@ function renderLog() {
   });
   area.appendChild(ul);
 }
-
 function setDemoTime(minutes) {
   state.demoMinutes = minutes;
-  DEMO_DATA.reminders.forEach(function (r) {
+  activeCaseData().reminders.forEach(function (r) {
     if (state.demoMinutes >= r.minutes) state.fired[r.id] = true;
   });
   renderSchedule();
