@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dermaglow Voice - Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Dermaglow Voice</h1>
+    <p class="tagline" data-i18n="tagline"></p>
+    <p class="demo-note" data-i18n="demoNote"></p>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" id="langTe" class="lang-btn">తెలుగు</button>
+      <button type="button" id="langEn" class="lang-btn">English</button>
+    </div>
+  </header>
+
+  <nav class="view-nav" aria-label="Views">
+    <button type="button" class="view-btn" data-view="ask" data-i18n="navAsk"></button>
+    <button type="button" class="view-btn" data-view="answer" data-i18n="navAnswer"></button>
+    <button type="button" class="view-btn" data-view="schedule" data-i18n="navSchedule"></button>
+  </nav>
+
+  <main>
+    <!-- View 1: Ask -->
+    <section id="view-ask" class="view">
+      <p class="consent" id="consentLine"></p>
+
+      <h2 data-i18n="chooseCase"></h2>
+      <div class="case-switch" role="group" aria-label="Demo case">
+        <button type="button" class="case-btn" data-case="outpatient" id="caseOutpatient"></button>
+        <button type="button" class="case-btn" data-case="inpatient" id="caseInpatient"></button>
+      </div>
+      <p class="case-visit" id="caseVisit"></p>
+
+      <button type="button" class="mic-btn" id="micBtn">
+        <span class="mic-circle" aria-hidden="true"></span>
+        <span data-i18n="micLabel"></span>
+      </button>
+      <p class="mic-note" id="micNote" hidden></p>
+
+      <h2 data-i18n="tapPromptTitle"></h2>
+      <div class="prompts" id="promptList"></div>
+
+      <button type="button" class="text-btn" id="showSummaryBtn" hidden></button>
+      <p class="hint" data-i18n="askHint"></p>
+    </section>
+
+    <!-- View 2: Answer and Proof -->
+    <section id="view-answer" class="view" hidden>
+      <div id="answerArea">
+        <p class="empty" data-i18n="noAnswerYet"></p>
+      </div>
+    </section>
+
+    <!-- View 3: Schedule and Log -->
+    <section id="view-schedule" class="view" hidden>
+      <h2 data-i18n="scheduleTitle"></h2>
+      <div class="demo-time">
+        <p><span data-i18n="demoClock"></span> <strong id="clockLabel"></strong></p>
+        <div class="time-btns">
+          <button type="button" class="time-btn" data-jump="15">+15 <span data-i18n="min"></span></button>
+          <button type="button" class="time-btn" data-jump="60">+1 <span data-i18n="hour"></span></button>
+          <button type="button" class="time-btn" data-jump-to="540">09:00</button>
+          <button type="button" class="time-btn" data-jump-to="600">10:00</button>
+          <button type="button" class="time-btn" data-jump-to="1380">23:00</button>
+          <button type="button" class="time-btn" id="resetTime" data-i18n="resetTime"></button>
+        </div>
+        <p class="hint" data-i18n="timeHint"></p>
+      </div>
+
+      <h2 data-i18n="remindersTitle"></h2>
+      <div id="reminderArea"></div>
+
+      <h2 data-i18n="logTitle"></h2>
+      <div id="logArea"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button type="button" class="danger-btn" id="deleteDataBtn" data-i18n="deleteData"></button>
+    <p class="fine" data-i18n="footerNote"></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
