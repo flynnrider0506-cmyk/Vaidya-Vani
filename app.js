@@ -1,4 +1,4 @@
-// Dermaglow Voice prototype - app logic.
+// Vaidya Vani prototype - app logic.
 // No API keys, no network calls. All answers come from DEMO_DATA in data.js.
 // The mic button shows "key not set" because live speech recognition would
 // need a voice key; the tap prompts below it run the full demo instead.
@@ -39,7 +39,7 @@ const UI = {
     skipped: "వేసుకోలేదు",
     today: "ఈరోజు",
     yesterday: "నిన్న",
-    deleteData: "నా డేటా తొలగండి",
+    deleteData: "నా డేటా తొలగించండి",
     deleteConfirm: "మీ లాగ్ మరియు సమాధానాల చరిత్ర తొలగించాలా?",
     deleteDone: "మీ డేటా తొలగించబడింది.",
     footerNote: "ఇది డెమో మాత్రమే. నిజమైన రోగి సమాచారం లేదు. మీ డాక్టర్ సూచనలే ఎప్పుడూ గెలుస్తాయి.",
@@ -129,7 +129,7 @@ const state = {
   lastAnswer: null
 };
 
-const LOG_KEY = "dermaglow-voice-demo-log";
+const LOG_KEY = "vaidya-vani-demo-log";
 
 function loadLog() {
   try {
@@ -180,10 +180,6 @@ function formatMinutes(minutes) {
   return hh + ":" + mm;
 }
 
-function activeCaseData() {
-  return DEMO_DATA.cases[state.activeCase];
-}
-
 // ---------------------------------------------------------------------
 // Rendering
 // ---------------------------------------------------------------------
@@ -211,7 +207,7 @@ function renderNav() {
 }
 
 function renderAsk() {
-  const c = activeCaseData();
+  const c = DEMO_DATA.cases[state.activeCase];
   $("consentLine").textContent = text(c.consent);
   $("caseOutpatient").textContent = text(DEMO_DATA.cases.outpatient.label) + " - " + DEMO_DATA.cases.outpatient.patient.name + ", " + DEMO_DATA.cases.outpatient.patient.age;
   $("caseInpatient").textContent = text(DEMO_DATA.cases.inpatient.label) + " - " + DEMO_DATA.cases.inpatient.patient.name + ", " + DEMO_DATA.cases.inpatient.patient.age;
@@ -219,7 +215,6 @@ function renderAsk() {
   $("caseInpatient").classList.toggle("active", state.activeCase === "inpatient");
   $("caseVisit").textContent = text(c.visit);
   $("showSummaryBtn").hidden = state.activeCase !== "inpatient";
-  $("showSummaryBtn").textContent = t("showSummary");
 
   const list = $("promptList");
   list.innerHTML = "";
@@ -261,6 +256,7 @@ function renderAnswer() {
     return;
   }
 
+  const c = DEMO_DATA.cases[state.activeCase];
   const prompt = last.prompt;
 
   if (last.kind === "summary") {
@@ -387,12 +383,14 @@ function renderSchedule() {
   renderLog();
 }
 
+function activeCaseData() {
+  return DEMO_DATA.cases[state.activeCase];
+}
 function dueReminders() {
   return activeCaseData().reminders.filter(function (r) {
     return state.demoMinutes >= r.minutes;
   });
 }
-
 function renderReminders() {
   const area = $("reminderArea");
   area.innerHTML = "";
@@ -429,7 +427,6 @@ function renderReminders() {
     area.appendChild(card);
   });
 }
-
 function logDose(reminder, status) {
   const already = state.log.some(function (entry) {
     return (
@@ -450,7 +447,6 @@ function logDose(reminder, status) {
   saveLog();
   renderSchedule();
 }
-
 function renderLog() {
   const area = $("logArea");
   area.innerHTML = "";
@@ -473,7 +469,6 @@ function renderLog() {
   });
   area.appendChild(ul);
 }
-
 function setDemoTime(minutes) {
   state.demoMinutes = minutes;
   activeCaseData().reminders.forEach(function (r) {

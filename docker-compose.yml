@@ -1,5 +1,5 @@
 services:
-  dermaglow-voice:
+  vaidya-vani:
     build: .
     ports:
       - "8080:8080"

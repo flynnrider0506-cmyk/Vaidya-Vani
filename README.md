@@ -1,4 +1,6 @@
-# Dermaglow Voice - Round 2 working prototype
+# Vaidya Vani - Round 2 working prototype
+
+Vaidya Vani means "the doctor's voice".
 
 Voice-first post-discharge assistant for elderly patients 60+ living alone
 in India. Built for the Scaler x Wispr Flow hackathon, Round 2.
@@ -63,9 +65,9 @@ If it works for them, it will work for the judges.
 ```sh
 git init
 git add .
-git commit -m "Dermaglow Voice Round 2 prototype"
+git commit -m "Vaidya Vani Round 2 prototype"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/dermaglow-voice.git
+git remote add origin https://github.com/YOUR-USERNAME/vaidya-vani.git
 git push -u origin main
 ```
 

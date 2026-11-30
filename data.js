@@ -1,4 +1,4 @@
-// Dermaglow Voice prototype - seeded demo data only.
+// Vaidya Vani prototype - seeded demo data only.
 // No real patient data. No API keys. No network calls.
 // Everything the app answers comes from the objects below. They stand in
 // for a doctor's recorded instructions, which in the real product are
@@ -190,7 +190,6 @@ const DEMO_DATA = {
           proofQuote: null
         }
       ],
-      // Reminders, Case 2 from the demo pack: 1 hour apart.
       reminders: [
         {
           id: "tablet-1",
@@ -207,7 +206,6 @@ const DEMO_DATA = {
           logLabel: { te: "రెండో మాత్ర (Amlodipine 5 mg)", en: "Second tablet (Amlodipine 5 mg)" }
         }
       ],
-      // Yesterday's log, seeded demo data so the day-by-day log is not empty.
       seededLog: [
         { day: "yesterday", timeLabel: "09:00", label: { te: "మొదటి మాత్ర (Metformin 500 mg)", en: "First tablet (Metformin 500 mg)" }, status: "taken" },
         { day: "yesterday", timeLabel: "10:00", label: { te: "రెండో మాత్ర (Amlodipine 5 mg)", en: "Second tablet (Amlodipine 5 mg)" }, status: "taken" }
